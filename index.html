@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Vault - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .transition-all-600 { transition: all 0.6s ease-in-out; }
+        .container.right-panel-active #signUpContainer { transform: translateX(100%); opacity: 1; z-index: 5; }
+    </style>
+</head>
+<body class="bg-[#f6f5f7] flex justify-center items-center h-screen font-sans">
+    <div class="relative bg-white rounded-lg shadow-2xl overflow-hidden w-[768px] max-w-full min-h-[480px]" id="container">
+        <div class="absolute top-0 h-full transition-all-600 left-0 w-1/2 opacity-0 z-10" id="signUpContainer">
+            <form id="signUpForm" class="bg-white flex flex-col items-center justify-center p-12 h-full text-center">
+                <h1 class="font-bold text-2xl">Create Account</h1>
+                <input type="email" id="upEmail" placeholder="Email" class="bg-[#eee] p-3 my-2 w-full outline-none" required />
+                <input type="password" id="upPassword" placeholder="Password" class="bg-[#eee] p-3 my-2 w-full outline-none" required />
+                <button type="submit" class="bg-[#ff4b2b] text-white px-11 py-3 rounded-full mt-4 font-bold uppercase text-xs">Sign Up</button>
+            </form>
+        </div>
+        <div class="absolute top-0 h-full transition-all-600 left-0 w-1/2 z-20" id="signInContainer">
+            <form id="signInForm" class="bg-white flex flex-col items-center justify-center p-12 h-full text-center">
+                <h1 class="font-bold text-2xl">Sign In</h1>
+                <input type="email" id="inEmail" placeholder="Email" class="bg-[#eee] p-3 my-2 w-full outline-none" required />
+                <input type="password" id="inPassword" placeholder="Password" class="bg-[#eee] p-3 my-2 w-full outline-none" required />
+                <button type="submit" class="bg-[#ff4b2b] text-white px-11 py-3 rounded-full mt-4 font-bold uppercase text-xs">Sign In</button>
+            </form>
+        </div>
+        <div class="absolute top-0 left-1/2 w-1/2 h-full overflow-hidden transition-all-600 z-[100]" id="overlayContainer">
+            <div class="bg-gradient-to-r from-[#ff4b2b] to-[#ff416c] text-white relative -left-full h-full w-[200%] transition-all-600" id="overlay">
+                <div class="absolute flex flex-col items-center justify-center p-10 text-center top-0 h-full w-1/2 transition-all-600 -translate-x-[20%]" id="overlayLeft">
+                    <h1 class="font-bold text-2xl">Welcome Back!</h1>
+                    <button class="border border-white px-11 py-3 rounded-full mt-4 font-bold uppercase text-xs" id="signInBtn">Sign In</button>
+                </div>
+                <div class="absolute flex flex-col items-center justify-center p-10 text-center top-0 h-full w-1/2 transition-all-600 right-0" id="overlayRight">
+                    <h1 class="font-bold text-2xl">Hello, Friend!</h1>
+                    <button class="border border-white px-11 py-3 rounded-full mt-4 font-bold uppercase text-xs" id="signUpBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDrwp7AC4JkoxCYi-Wx-xy8LJVhqgnCcrA",
+            authDomain: "first-ac771.firebaseapp.com",
+            projectId: "first-ac771",
+            storageBucket: "first-ac771.firebasestorage.app",
+            messagingSenderId: "397409630935",
+            appId: "1:397409630935:web:4d5c237569eb4687344e92"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // UI Logic
+        const container = document.getElementById('container');
+        document.getElementById('signUpBtn').onclick = () => {
+            signUpContainer.classList.add('translate-x-full', 'opacity-100', 'z-50');
+            signInContainer.classList.add('translate-x-full');
+            overlayContainer.classList.add('-translate-x-full');
+            overlay.classList.add('translate-x-1/2');
+            overlayLeft.classList.remove('-translate-x-[20%]');
+            overlayLeft.classList.add('translate-x-0');
+            overlayRight.classList.add('translate-x-[20%]');
+        };
+
+        document.getElementById('signInBtn').onclick = () => {
+            signUpContainer.classList.remove('translate-x-full', 'opacity-100', 'z-50');
+            signInContainer.classList.remove('translate-x-full');
+            overlayContainer.classList.remove('-translate-x-full');
+            overlay.classList.remove('translate-x-1/2');
+            overlayLeft.classList.add('-translate-x-[20%]');
+            overlayLeft.classList.remove('translate-x-0');
+            overlayRight.classList.remove('translate-x-[20%]');
+        };
+
+        // Auth
+        document.getElementById('signUpForm').onsubmit = (e) => {
+            e.preventDefault();
+            createUserWithEmailAndPassword(auth, upEmail.value, upPassword.value)
+                .then(() => window.location.href = 'dashboard.html').catch(err => alert(err.message));
+        };
+        document.getElementById('signInForm').onsubmit = (e) => {
+            e.preventDefault();
+            signInWithEmailAndPassword(auth, inEmail.value, inPassword.value)
+                .then(() => window.location.href = 'dashboard.html').catch(err => alert(err.message));
+        };
+    </script>
+</body>
+</html>

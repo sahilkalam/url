@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Video Vault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white p-4 shadow flex justify-between items-center px-10">
+        <h1 class="text-xl font-bold text-[#ff4b2b]">ADMIN VAULT</h1>
+        <button id="logoutBtn" class="bg-gray-100 px-4 py-2 rounded-lg font-bold">Logout</button>
+    </nav>
+
+    <div class="max-w-4xl mx-auto p-6">
+        <div class="mb-6 relative">
+            <i class="fas fa-search absolute left-4 top-3.5 text-gray-400"></i>
+            <input type="text" id="searchInput" placeholder="Search videos by title..." class="w-full pl-12 pr-4 py-3 rounded-xl border shadow-sm outline-none focus:ring-2 focus:ring-[#ff4b2b]">
+        </div>
+
+        <div id="adminSection" class="hidden bg-white p-6 rounded-2xl shadow-md mb-8 border-t-4 border-[#ff4b2b]">
+            <h2 class="font-bold mb-4">Add New Video/Link</h2>
+            <div class="space-y-3">
+                <input type="text" id="vTitle" placeholder="Title" class="w-full p-2 border rounded">
+                <input type="text" id="vUrl" placeholder="YouTube URL" class="w-full p-2 border rounded">
+                <textarea id="vDesc" placeholder="Description..." class="w-full p-2 border rounded"></textarea>
+                <button id="addBtn" class="w-full bg-[#ff4b2b] text-white py-2 rounded font-bold">Post Content</button>
+            </div>
+        </div>
+
+        <h2 class="text-xl font-bold mb-4">All Content</h2>
+        <div id="linksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>
